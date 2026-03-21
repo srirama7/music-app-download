@@ -3,175 +3,466 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music App - Download</title>
-    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    <title>Music App - Stream & Download Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 24px;
-            padding: 40px;
-            max-width: 400px;
-            width: 100%;
+            justify-content: center;
             text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 20px;
+            position: relative;
+            background: radial-gradient(ellipse at 50% 0%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
         }
 
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%23667eea" stop-opacity="0.03"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="20" cy="30" r="1" fill="%23667eea" opacity="0.2"/><circle cx="80" cy="20" r="0.5" fill="%23764ba2" opacity="0.3"/><circle cx="50" cy="70" r="0.8" fill="%23667eea" opacity="0.15"/><circle cx="90" cy="60" r="0.6" fill="%23764ba2" opacity="0.2"/><circle cx="10" cy="80" r="0.4" fill="%23667eea" opacity="0.25"/></svg>') repeat;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        .app-badge svg { width: 18px; height: 18px; fill: #667eea; }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #667eea 50%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(102, 126, 234, 0.08);
+            border-color: #667eea;
+        }
+
+        .btn svg { width: 22px; height: 22px; }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 40px;
+            border: 3px solid #333;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 80px rgba(102,126,234,0.08);
+        }
+
+        .phone-notch {
+            width: 120px;
+            height: 28px;
+            background: #0a0a0a;
+            border-radius: 0 0 18px 18px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-screen {
+            padding: 20px;
+            height: calc(100% - 28px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .now-playing {
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .album-art {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 24px;
             border-radius: 20px;
-            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+            animation: pulse 3s ease-in-out infinite;
         }
 
-        .app-icon svg {
-            width: 48px;
-            height: 48px;
-            fill: white;
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 12px 50px rgba(102, 126, 234, 0.5); }
         }
 
-        h1 {
-            color: #333;
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
+        .album-art svg { width: 64px; height: 64px; fill: rgba(255,255,255,0.9); }
 
-        .version {
-            color: #888;
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
-
-        .qr-container {
-            background: #f8f9fa;
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 24px;
-        }
-
-        #qrcode {
-            display: block;
-            margin: 0 auto;
-        }
-
-        .scan-text {
-            color: #666;
-            font-size: 14px;
-            margin-top: 12px;
-        }
-
-        .download-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 16px 32px;
+        .song-title {
             font-size: 18px;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            width: 100%;
-            text-decoration: none;
-            display: inline-block;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
-        }
-
-        .download-btn:active {
-            transform: translateY(0);
-        }
-
-        .info {
-            margin-top: 24px;
-            color: #888;
-            font-size: 12px;
-        }
-
-        .info p {
+            font-weight: 700;
+            color: #fff;
             margin-bottom: 4px;
         }
 
-        .android-badge {
+        .song-artist {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .progress-time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .controls svg { width: 28px; height: 28px; fill: #ccc; }
+        .controls .play-btn svg { width: 44px; height: 44px; fill: #fff; }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .features > p {
+            text-align: center;
+            color: #888;
+            font-size: 1.05rem;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(102, 126, 234, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.08);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 100%, rgba(102, 126, 234, 0.08) 0%, transparent 60%);
+        }
+
+        .download-section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .download-section > p {
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        .download-info {
             display: inline-flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 24px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .download-info span {
+            display: flex;
             align-items: center;
             gap: 6px;
-            background: #f0f0f0;
-            padding: 8px 16px;
-            border-radius: 20px;
-            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
             color: #555;
             font-size: 14px;
+        }
+
+        footer a { color: #667eea; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .phone-mockup { width: 240px; height: 480px; }
+            .album-art { width: 140px; height: 140px; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="app-icon">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-            </svg>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="app-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                Music App for Android
+            </div>
+            <h1>Your Music,<br>Anywhere</h1>
+            <p>A sleek music streaming and download app for Android. Listen to your favorite tracks with beautiful playback controls and seamless audio experience.</p>
+
+            <div class="hero-buttons">
+                <a href="https://github.com/srirama7/music-app-releases/releases/download/v1.0.0/music-app.apk" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download APK
+                </a>
+                <a href="https://github.com/srirama7/music-app-download" class="btn btn-outline" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    View Source
+                </a>
+            </div>
+
+            <!-- Phone Mockup -->
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="now-playing">
+                        <div class="album-art">
+                            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                        </div>
+                        <div class="song-title">Blinding Lights</div>
+                        <div class="song-artist">The Weeknd</div>
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                        <div class="progress-time"><span>1:42</span><span>3:48</span></div>
+                        <div class="controls">
+                            <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                            <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <h1>Music App</h1>
-        <p class="version">Version 1.0.0</p>
-
-        <div class="android-badge">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#3DDC84">
-                <path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/>
-            </svg>
-            Android
+    <!-- Features -->
+    <section class="features">
+        <h2>Everything You Need</h2>
+        <p>A complete music experience on your Android device</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h3>Stream & Download</h3>
+                <p>Stream music online or download tracks for offline listening. Your music is always available.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Beautiful UI</h3>
+                <p>Clean, modern interface with smooth animations and intuitive controls for the best experience.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔊</div>
+                <h3>Audio Controls</h3>
+                <p>Full playback controls with shuffle, repeat, queue management, and background playback support.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Native Android</h3>
+                <p>Built natively for Android with optimized performance and minimal battery consumption.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Search & Discover</h3>
+                <p>Search through a vast library of songs and discover new music based on your taste.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Playlists</h3>
+                <p>Create and manage custom playlists. Organize your music exactly the way you want.</p>
+            </div>
         </div>
+    </section>
 
-        <div class="qr-container">
-            <canvas id="qrcode"></canvas>
-            <p class="scan-text">Scan with your phone camera to download</p>
-        </div>
-
-        <a href="https://github.com/srirama7/music-app-releases/releases/download/v1.0.0/music-app.apk" class="download-btn" id="downloadBtn">
-            Download APK
+    <!-- Download -->
+    <section class="download-section">
+        <h2>Ready to Listen?</h2>
+        <p>Download the app and start enjoying your music today.</p>
+        <a href="https://github.com/srirama7/music-app-releases/releases/download/v1.0.0/music-app.apk" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download for Android
         </a>
-
-        <div class="info">
-            <p>File size: ~51 MB</p>
-            <p>Requires Android 5.0 or higher</p>
+        <div class="download-info">
+            <span>v1.0.0</span>
+            <span>~51 MB</span>
+            <span>Android 5.0+</span>
         </div>
-    </div>
+    </section>
 
-    <script>
-        // Direct GitHub release download URL
-        const downloadUrl = 'https://github.com/srirama7/music-app-releases/releases/download/v1.0.0/music-app.apk';
+    <footer>
+        <p>Built by <a href="https://github.com/srirama7" target="_blank">Amogha Bhat MR</a></p>
+    </footer>
 
-        // Generate QR code pointing to the download URL
-        new QRious({
-            element: document.getElementById('qrcode'),
-            value: downloadUrl,
-            size: 200,
-            backgroundAlpha: 0,
-            foreground: '#333',
-            level: 'H'
-        });
-    </script>
 </body>
 </html>
